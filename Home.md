@@ -38,6 +38,29 @@ Symptôme : L'employé occupant le poste "Client-1" a bien accès à Internet, m
 
 ## Identification du problème :
 
+Après démarrage des serveurs, sur le poste client-1, j'ai fait:
+ping www.formation.lab et j'obtiens:
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/d458ea2e-d85c-439b-bfb7-61162b93a640)
+
+La capture Wireshark donne quant à elle:
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/2556a2d0-c5ef-4355-8c5f-1feed53abcd9)
+
+Au vu de ce résultat je me rends compte que le résolveur ne redirige pas la demande vers le soa du ce qui devrait être le cas. 
+
+Dans le fichier named.conf du résolveur, il manque la directive:
+zone "formation.lab" IN {
+        type forward;
+        forwarders { 192.168.0.2; };
+        forward only;
+};
+
+Après ajout et redémarrage du serveur resolver j'obtiens bien:
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/2768a471-c47c-4454-a07c-8b69168844b8)
+Et la capture Wireshark indique bien la résolution du nom de domaine formation.lab
+
+
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/5bcd242f-3d77-4f09-9f30-87671cc52cd1)
+
 
 
 
