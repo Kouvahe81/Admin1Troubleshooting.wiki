@@ -13,8 +13,7 @@ Après démarrage des serveurs, sur le poste client-1, j'ai fait:
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/e02a5993-d49b-4a1e-bf45-ef296d919858)
 
 Capture d'écran pour diagnostique après ping www.google.com
-![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/8c18003d-f75c-43f3-8348-e12bd33af24f)
-
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/806e552f-78bb-40d2-86f5-f95c64a3ae8c)
 
 L'analyse de cette capture nous indique un problème de résolution DNS. Dans ce cas ci le résolveur n'est pas atteint car c'est lui qui doit faire la requête DNS vers l'extérieur
 
@@ -28,6 +27,29 @@ Après ajout de cette instruction, le ping www.google.com donne:
 et la capture wireshark nous donne bien des paquets ICMP et DNS
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/ee45b647-2ca5-45ea-a9a9-ca3ae872291f)
+
+
+# Situation 2
+[Fichier source GNS3](https://moodle.ephec.be/pluginfile.php/602427/mod_page/content/5/Labo-Admin-I-2021-troubleshooting-dns-2.gns3project)
+
+Symptôme : L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.  
+
+# Résolution
+
+## Identification du problème :
+
+
+
+
+
+# Situation 3
+[Fichier source GNS3](https://moodle.ephec.be/pluginfile.php/602427/mod_page/content/5/Labo-Admin-I-2021-troubleshooting-dns-3.gns3project)
+
+Symptôme : Comme pour la situation 2, l'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.
+
+# Résolution
+
+## Identification du problème :
 
 
 
