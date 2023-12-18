@@ -45,14 +45,16 @@ ping www.formation.lab et j'obtiens:
 La capture Wireshark donne quant à elle:
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/2556a2d0-c5ef-4355-8c5f-1feed53abcd9)
 
-Au vu de ce résultat je me rends compte que le résolveur ne redirige pas la demande vers le soa du ce qui devrait être le cas. 
+Au vu de ce résultat je me rends compte que le résolveur ne redirige pas la demande vers le soa car c'est lui qui contient le fichier de zone ce qui n'est pas le cas ici. 
 
 Dans le fichier named.conf du résolveur, il manque la directive:
-zone "formation.lab" IN {
-        type forward;
-        forwarders { 192.168.0.2; };
-        forward only;
-};
+
+
+          zone "formation.lab" IN {
+                  type forward;
+                  forwarders { 192.168.0.2; };
+                  forward only;
+          };
 
 Après ajout et redémarrage du serveur resolver j'obtiens bien:
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/2768a471-c47c-4454-a07c-8b69168844b8)
