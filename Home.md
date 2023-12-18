@@ -59,10 +59,7 @@ Dans le fichier named.conf du résolveur, il manque la directive:
 Après ajout et redémarrage du serveur resolver j'obtiens bien:
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/2768a471-c47c-4454-a07c-8b69168844b8)
 Et la capture Wireshark indique bien la résolution du nom de domaine formation.lab
-
-
-![Capture d'écran 2023-12-18 072312](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/ec85b9b8-b0b3-43d4-996b-f48d30b99d52)
-
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/50e8eb5b-1754-4772-bf2f-66c28d66d88d)
 
 
 
