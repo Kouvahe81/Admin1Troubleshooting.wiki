@@ -61,8 +61,7 @@ Après ajout et redémarrage du serveur resolver j'obtiens bien:
 Et la capture Wireshark indique bien la résolution du nom de domaine formation.lab
 
 
-![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/5bcd242f-3d77-4f09-9f30-87671cc52cd1)
-
+![Capture d'écran 2023-12-18 072312](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/ec85b9b8-b0b3-43d4-996b-f48d30b99d52)
 
 
 
