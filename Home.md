@@ -75,5 +75,36 @@ Symptôme : Comme pour la situation 2, l'employé occupant le poste "Client-1" a
 ## Identification du problème :
 
 
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/3d1e207c-957f-4c60-8fee-1dd295384600)
+
+Le message "SERVFAIL" dans la réponse de la commande nslookup indique qu'il y a eu une erreur côté serveur lors de la résolution du nom de domaine [www.formation.lab](http://www.formation.lab/).
+Suite à cette erreur je vais vérifier la configuration du fichier formation.lab en faisant:
+
+named-checkzone formation.lab /etc/bind/formation.lab
+
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/7d3d0213-9fab-4503-9440-cd05782ae5cc)
+
+c
+qui  m'indique que le fichier ne peut être chargé car il y a une erreur.
+Après avoi inspecté j'ai remarque qu'il manquait un '.' à la directive  
+
+@ IN NS soa.formation.lab
+
+
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/7b0358d6-ea38-4be8-b70e-a23f51804519)
+
+Après avoir ajouter le '.' à la directive voici la réponse après nslookup www.formation.lab de même que ping www.
+
+Après on obtient:
+
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/de961f52-3ad5-4a6d-b9b1-dfd9a28dd3ab)
+
+
+
+
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/78c86d74-b499-4fc1-b4dc-830c1166b570)
+
+
+
 
 
