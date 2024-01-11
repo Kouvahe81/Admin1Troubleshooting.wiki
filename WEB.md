@@ -21,8 +21,15 @@ https://ephec-my.sharepoint.com/:u:/g/personal/j_noel_ephec_be/Eafc_GlFbdpBjM0dv
 
 
             création dans etc/apache2 du dossier mods-enabled:
-            mkdir /etc/apache2/mods-enabled  et 
-            activation des modules a2enmod authz_core et a2enmod mpm_prefork
+            mkdir /etc/apache2/mods-enable 
+            activation des modules 
+              * a2enmod authz_core: Fournit des directives de contrôle d'accès pour Apache. Ces directives permettent de définir des règles d'accès 
+              basées sur des critères tels que l'adresse IP, le nom d'utilisateur, ou d'autres attributs de la requête. 
+              * a2enmod mpm_prefork: Le module mpm_prefork est un module de gestion des processus multiples (MPM) pour Apache. 
+              * a2enmod mime: Permet au serveur de renvoyer correctement les en-têtes.Content-Type dans les réponses HTTP, indiquant au navigateur 
+              comment interpréter le contenu.
+              * a2enmod dir: ajoute DirectoryIndex pour rechercher un fichier par défaut (par exemple, index.html)
+
             démarrage  du serveur apache:  apache2ctl start 
             vérification ps -A pour voir s'il tourne.
 
@@ -34,17 +41,21 @@ Où se trouve l'erreur?
 Sur le client1 links http://www.formation.lab   nous donne:
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/6d91444f-53df-479b-88b5-6e47e73a1e88)
 
+Les filtarge wireshark nous donnent:
 
-Ce qui indique que le site n'est pas accessible 
+tcp.port==80
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/4febf51e-d086-4bc6-a0ed-74b13a75d2c8)
 
+tcp.port==8080
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/c6d2f69e-c44a-4184-a385-36dc5b6cd904)
 
-et la tramme wireshark nous donne  :
-![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/fbcdbd14-adb0-4efa-8f5f-9972152fcbc6)
+Ce filtrage donnant aucun resultat ce qui veut dire que le problème vient de là vu que dans apache2.conf le Listen est 8080.
 
-
-afin d'être sur j'ai fait ping www.formation.lab et ça marche ce qui veut dire c'est un problème DNS
+Un ping www.formation.lab donne:
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/c92ba89e-24dd-462a-9e79-15db5d6ff4f1)
+
+ça marche; ce qui veut dire c'est un problème DNS ou de config web
 
 Je retourne sur mon serveur web  et je lance netstat -nltp qui me donne:
 
@@ -54,17 +65,15 @@ Je me rends compte que le port d'écoute est le 8080 qui vient du fichier apache
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/5b9db231-ff7f-469a-85a5-c1b9eaee0f19)
 
-Dans ma trame wireshark je vois le port 80 hors le port d'écoute est le 8080
-
 
 # Proposition de solution 
 Je vais dans le fichier port.conf pour vérification en faisant cat port.conf et je constate que le port d'écoute est le 80
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/34262f4c-bcfe-4056-a3e0-b65f55e74983)
 
-Je retourne dans le fichier apache2.conf pour changer le listen en 80 et je redémarre mon serveur apache pour que la configuration soit prise en compte.
+Je retourne dans le fichier apache2.conf pour changer le listen 8080 en 80 et je redémarre mon serveur apache pour que la configuration soit prise en compte.
 
-Après redémmarage du sereur web ça marche:
+Après redémmarage du sereur web le link http://www-formation.lab donne:
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/cd8c7b50-52e0-4ac6-bd82-52926997180f)
 
@@ -80,3 +89,7 @@ La page d'accueil du site web interne de l'entreprise qui vous consulte a toujou
 Lien vers le labo :
 
 https://ephec-my.sharepoint.com/:u:/g/personal/j_noel_ephec_be/EVL8o_OkdHNNr9IpqESROisBO-v_de6a58leYRWN2CZCzg?e=nGbQZl
+
+# Description du problème 
+
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/3c18fa5e-b5b6-4ab6-b6c1-5c4b0256298b)
