@@ -1,4 +1,6 @@
 **1. Première situation**
+
+
 Contexte:
 
 Le site web interne de l'entreprise qui vous consulte a toujours été accessible via www.formation.lab ou bien 192.168.0.4. Malheureusement, ce site n'est plus accessible aujourd'hui. Pourriez-vous jeter un coup d'œil afin de trouver une solution au problème?
@@ -76,6 +78,7 @@ Je retourne dans le fichier apache2.conf pour changer le listen 8080 en 80 et je
 Après redémmarage du sereur web le link http://www-formation.lab donne:
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/cd8c7b50-52e0-4ac6-bd82-52926997180f)
+
 
 
 
