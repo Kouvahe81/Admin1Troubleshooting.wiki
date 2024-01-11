@@ -11,8 +11,8 @@ https://ephec-my.sharepoint.com/:u:/g/personal/j_noel_ephec_be/Eafc_GlFbdpBjM0dv
 # Description du problème 
  ### Etape 1:  
 * * Démarrage des serveurs:
- * * * resolver et dns : * named -g &
- * * * dhcp:             * dhcpd -cf /etc/dhcp/dhcpd.conf
+            resolver et dns : * named -g &
+            dhcp:             * dhcpd -cf /etc/dhcp/dhcpd.conf
 
 
 Sur le serveur web;  
