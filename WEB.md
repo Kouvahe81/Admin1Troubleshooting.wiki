@@ -10,8 +10,13 @@ https://ephec-my.sharepoint.com/:u:/g/personal/j_noel_ephec_be/Eafc_GlFbdpBjM0dv
 
 # Description du problème 
  ### Etape 1:  
-Démarrage des serveurs resolver, dns et dhcp
-Sur le serveur; création dans etc/apache2 du dossier mods-enabled: mkdir /etc/apache2/mods-enabled  et activation des modules clear et a2enmod authz_core et démarrage  des services avec apache2ctl start et vérification ps -A pour voir s'il tourne.
+Démarrage des serveurs:
+ resolver et dns : * named -g &
+ dhcp:             * dhcpd -cf /etc/dhcp/dhcpd.conf
+
+
+Sur le serveur web;  
+création dans etc/apache2 du dossier mods-enabled: mkdir /etc/apache2/mods-enabled  et activation des modules clear et a2enmod authz_core et démarrage  des services avec apache2ctl start et vérification ps -A pour voir s'il tourne.
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/3fa51087-69e6-47d0-8924-1ad27bc5f805)
 
