@@ -17,8 +17,14 @@ https://ephec-my.sharepoint.com/:u:/g/personal/j_noel_ephec_be/Eafc_GlFbdpBjM0dv
             dhcp:             * dhcpd -cf /etc/dhcp/dhcpd.conf
 
 
-Sur le serveur web;  
-création dans etc/apache2 du dossier mods-enabled: mkdir /etc/apache2/mods-enabled  et activation des modules clear et a2enmod authz_core et démarrage  des services avec apache2ctl start et vérification ps -A pour voir s'il tourne.
+* Sur le serveur web;  
+
+
+            création dans etc/apache2 du dossier mods-enabled:
+            mkdir /etc/apache2/mods-enabled  et 
+            activation des modules a2enmod authz_core et a2enmod mpm_prefork
+            démarrage  du serveur apache:  apache2ctl start 
+            vérification ps -A pour voir s'il tourne.
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/3fa51087-69e6-47d0-8924-1ad27bc5f805)
 
@@ -36,7 +42,7 @@ et la tramme wireshark nous donne  :
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/fbcdbd14-adb0-4efa-8f5f-9972152fcbc6)
 
 
-afin d'être sur j'ai fait ping www.formation.lab et ça marche
+afin d'être sur j'ai fait ping www.formation.lab et ça marche ce qui veut dire c'est un problème DNS
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/c92ba89e-24dd-462a-9e79-15db5d6ff4f1)
 
