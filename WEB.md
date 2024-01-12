@@ -75,7 +75,7 @@ Je vais dans le fichier port.conf pour vérification en faisant cat port.conf et
 
 Je retourne dans le fichier apache2.conf pour changer le listen 8080 en 80 et je redémarre mon serveur apache pour que la configuration soit prise en compte.
 
-Après redémmarage du sereur web le link http://www-formation.lab donne:
+Après redémmarage du sereur web le link http://www.formation.lab donne:
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/cd8c7b50-52e0-4ac6-bd82-52926997180f)
 
@@ -93,6 +93,40 @@ Lien vers le labo :
 
 https://ephec-my.sharepoint.com/:u:/g/personal/j_noel_ephec_be/EVL8o_OkdHNNr9IpqESROisBO-v_de6a58leYRWN2CZCzg?e=nGbQZl
 
-# Description du problème 
+## Description du problème 
+ Tout d'abord suivre intégralement l'étape 1 comme dans le labo ci dessus.
 
-![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/3c18fa5e-b5b6-4ab6-b6c1-5c4b0256298b)
+ Sur le client links http://www.formation.lab donne Not Found et la trame wireshark suivante l'indique à la ligne 24
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/def8b795-8030-4557-8554-8e9d30ad2c52)
+
+links 192.168.0.4/index.html donne
+
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/fe7115ef-5d02-4656-88e2-3c0f287feddc)
+
+
+A la ligne 48 on remarque que le statut de la page est 200 qui signifie un succes.
+
+Après inspection des fichiers, je remarque que le fichier virtualhost n'existe pas dans sites-available
+
+
+
+## Proposition de solution 
+
+        Aller dans etc/apache2/sites-availables pour créer le fichier www-formation-lab.conf : nano www-formation-lab.conf
+        
+
+                       <VirtualHost *:80>
+                            ServerName www.formation.lab
+                            DocumentRoot /var/www/html/
+                            ErrorLog /var/log/apache2/error.log
+                            CustomLog /var/log/apache2/www/formationLab_access.log combined
+                       </VirtualHost>
+
+
+        Le fichier Virtualhost est ainsi crée
+        Exécuter: a2ensite www-formation-lab pour l'activer après avoir crée le dossier sites-enable
+        relancer le serveur apache: apache2ctl stop puis apache2ctl start
+
+ Après redémmarage du sereur web le link http://www.formation.lab donne:
+
+![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/cd8c7b50-52e0-4ac6-bd82-52926997180f)
