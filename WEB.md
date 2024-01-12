@@ -1,4 +1,4 @@
-1.  Première situation
+# Première situation
 
 
 Contexte:
@@ -10,7 +10,7 @@ Lien vers le labo :
 https://ephec-my.sharepoint.com/:u:/g/personal/j_noel_ephec_be/Eafc_GlFbdpBjM0dv-Lj4e0BXSLBJqKxi1-szWXrB-HaIQ?e=QdWNt2
 
 
-# Description du problème 
+##  Description du problème 
  ### Etape 1:  
 * Démarrage des serveurs:
 
@@ -82,7 +82,7 @@ Après redémmarage du sereur web le link http://www-formation.lab donne:
 
 
 
-**2. Seconde situation**
+# Seconde situation
 
 
 Contexte:
