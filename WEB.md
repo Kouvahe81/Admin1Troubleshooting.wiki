@@ -48,6 +48,8 @@ Les filtarge wireshark nous donnent:
 tcp.port==80
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/4febf51e-d086-4bc6-a0ed-74b13a75d2c8)
 
+[RST] : Cela indique les flags TCP présents dans le segment. "RST" signifie Réinitialisation, ce qui indique une demande de réinitialisation de la connexion; dans le cas présent il se produit en réponse à une tentative de connexion vers une destination qui ne peut pas être atteinte. 
+
 tcp.port==8080
 Ce filtrage est fait pour voir si le port d'écoute est aussi 8080 vu que le filtrage de 80 nous donne un résultat.
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/c6d2f69e-c44a-4184-a385-36dc5b6cd904)
@@ -110,8 +112,10 @@ A la ligne 48 on remarque que le statut de la page est 200 qui signifie un succe
 Après inspection des fichiers, je remarque que le fichier virtualhost n'existe pas dans sites-available
 
 
-
 ## Proposition de solution 
+
+
+Définition de DocumentRoot : La directive DocumentRoot indique à Apache le répertoire dans lequel il doit chercher les fichiers à servir en réponse aux requêtes HTTP. Dans la configuration, DocumentRoot est défini sur /var/www/html/, ce qui signifie que lorsqu'on  accede à http://www.formation.lab, Apache cherchera les fichiers dans ce répertoire qui contient bien index.html
 
         Aller dans etc/apache2/sites-availables pour créer le fichier www-formation-lab.conf : nano www-formation-lab.conf
         
