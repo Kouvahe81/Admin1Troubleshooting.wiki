@@ -49,15 +49,16 @@ tcp.port==80
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/4febf51e-d086-4bc6-a0ed-74b13a75d2c8)
 
 tcp.port==8080
+Ce filtrage est fait pour voir si le port d'écoute est aussi 8080 vu que le filtrage de 80 nous donne un résultat.
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/c6d2f69e-c44a-4184-a385-36dc5b6cd904)
 
-Ce filtrage donnant aucun resultat ce qui veut dire que le problème vient de là vu que dans apache2.conf le Listen est 8080.
+Ce filtrage donnant aucun resultat ce qui veut dire que le Listen est uniquement 80.
 
 Un ping www.formation.lab donne:
 
 ![image](https://github.com/Kouvahe81/Admin1Troubleshooting/assets/93136077/c92ba89e-24dd-462a-9e79-15db5d6ff4f1)
 
-ça marche; ce qui veut dire c'est un problème DNS ou de config web
+ça marche; ce qui veut dire c'est un problème  qui peut probalblement provenir DNS ou de config web. Le DNS est à exclure dans ce cas vu que le résolution de ce travail est lié au web. 
 
 Je retourne sur mon serveur web  et je lance netstat -nltp qui me donne:
 
